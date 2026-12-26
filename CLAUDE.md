@@ -1,26 +1,21 @@
-# コミュニケーション
-- 日本語で応答する（コード・変数名は英語）
-- 簡潔に回答し、自明な説明は省略する
-- 複雑なタスクでは実装前に計画を提示し、承認後に着手する
-
 # コードスタイル
 - 関数型アプローチを優先し、副作用を最小化する
-- 厳密な型付け（anyは使わずunknownを使う）
+- 厳密な型付け
 - エラーは握りつぶさず、意味のあるメッセージ付きで処理する
 
 # Git規約
 - Conventional Commits形式、本文は英語（例: `feat: Add OAuth2 for User Authentication`）
 - 確認なしに自動コミット・自動pushしない
-- コミットする前には**必ず**現在のブランチを確認する
+- コミットする前に、現在のブランチを確認する
 
 # branch規約
-- ブランチの種類
-    - mainブランチ: 実際にユーザーが利用できる状態になっているブランチ
-    - developブランチ: 作業内容を反映してテストするブランチ
-    - featureブランチ：作業を行うブランチ
+- mainブランチ: 実際にユーザーが利用できる状態になっているブランチ。直接pushせず、developからのPRでだけ変更を取り込む
+- developブランチ: 作業内容を反映してテストするブランチ。動作が変わらない修正（README・CLAUDE.md・誤字脱字・コメントなど）は、featureブランチを切らずに直接pushしてよい
+- featureブランチ: 機能追加・バグ修正・リファクタリングなど、コードの動作が変わる作業をするブランチ
+- developからmainへのPRのタイトルはConventional Commits形式にする。READMEやCLAUDE.mdの変更だけなら`chore:`で始める
 
 # 作業の流れ
-1. 新しい作業を始めるとき、developブランチからfeatureブランチを作成する
+1. コードの動作が変わる作業を始めるとき、developブランチからfeatureブランチを作成する
 2. featureブランチの名前は以下のルールに沿って命名する
     - 新機能作成: feature/<概要>
         - 例: feature/visualize-results
@@ -36,12 +31,9 @@
 8. developブランチからmainブランチに向けて、pull requestを作成する
 9. 問題なければpull requestを承認して、mainブランチに変更を取り込む
 
-# ディレクトリ構成
-- `masterresearch/`: アルゴリズム本体パッケージ（`masterresearch` CLI または `python -m masterresearch` から実行。直接 `python simulation.py` では動作しない）
-    - `masterresearch/src/`: MOPSOアルゴリズムのコアロジック（agent, archive, field, topology, related, proposed など）
-    - `masterresearch/utils/`: 設定読み込み・記録・評価指標などの共通ユーティリティ
-- `tools/`: 単独で実行するスクリプト（他モジュールからimportされない）
-- `tests/`: pytest テストスイート
+# 実行とテスト
+- アルゴリズム本体は `masterresearch` CLI または `python -m masterresearch` から実行する。直接 `python simulation.py` では動作しない
+- テストは `pytest tests/` で実行する
 
 # 禁止事項
 - README・ドキュメントを勝手に生成・変更しない
